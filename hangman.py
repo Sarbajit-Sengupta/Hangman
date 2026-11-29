@@ -44,7 +44,11 @@ def hangman():
         print(lives_visual_dict[lives])
         print('Current word: ', ' '.join(word_list))
 
-        user_letter = input('Guess a letter: ').upper()
+        try:
+            user_letter = input('Guess a letter: ').upper()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return
         if user_letter in alphabet - used_letters:
             used_letters.add(user_letter)
             if user_letter in word_letters:
